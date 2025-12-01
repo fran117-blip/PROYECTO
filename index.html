@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Mantenimiento</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="main.js"></script>
+</head>
+<body class="login-mode">
+
+    <div class="contenedor-principal">
+
+        <header id="encabezado-nav" style="display: none;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <i class="fa-solid fa-industry" style="font-size: 24px; color: var(--color-primary);"></i>
+                <div>
+                    <h3 style="margin: 0; font-size: 18px;">Mantenimiento</h3>
+                    <small id="rol-usuario" style="color: var(--text-sec); font-weight: 500;">Rol</small>
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span id="usuario-nav" style="font-weight: 600; font-size: 14px;">Usuario</span>
+                <button onclick="alternarModoOscuro()" class="boton btn-gris" style="padding: 10px 15px;">
+                    <i class="fa-solid fa-moon" id="icono-tema"></i>
+                </button>
+                <button onclick="cerrarSesion()" class="boton btn-rojo" style="padding: 10px 20px;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Salir
+                </button>
+            </div>
+        </header>
+
+        <section id="vista-login" class="pantalla pantalla-activa">
+            <div class="tarjeta login-card">
+                <img src="imagenes/logo_sistema.png" alt="Logo" class="login-logo">
+                <h2 style="margin-bottom: 10px;">Bienvenido</h2>
+                <p style="color: var(--text-sec); margin-bottom: 30px;">Ingresa tus credenciales para acceder.</p>
+                
+                <form onsubmit="iniciarSesion(event)">
+                    <div class="grupo-formulario input-con-icono">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="input-correo" placeholder="Correo corporativo" required>
+                    </div>
+                    <div class="grupo-formulario input-con-icono">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="input-password" placeholder="Contraseña" required>
+                        <i class="fa-solid fa-eye" id="toggle-password" onclick="mostrarOcultarPassword()"></i>
+                    </div>
+                    <div class="opciones-login">
+                        <label style="cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                            <input type="checkbox" id="check-mantener"> Recordarme
+                        </label>
+                        <a href="#" class="link-olvide">¿Ayuda?</a>
+                    </div>
+                    <button type="submit" class="boton btn-azul" style="width: 100%; padding: 15px;">Iniciar Sesión</button>
+                </form>
+                <p id="login-error" class="error-msg" style="margin-top: 20px;"></p>
+            </div>
+        </section>
+
+        <section id="vista-operador" class="pantalla">
+            <div class="tarjeta" style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2 style="margin: 0;">Hola, <span id="nombre-operador-titulo" style="color: var(--color-primary);">Operador</span></h2>
+                    <p style="margin: 0; color: var(--text-sec);">Panel de Control</p>
+                </div>
+                <button onclick="irARegistro()" class="boton btn-azul"><i class="fa-solid fa-plus"></i> Nuevo Reporte</button>
+            </div>
+
+            <div class="tarjeta" style="border-left: 5px solid #ffc107;">
+                <h3 style="font-size: 18px;"><i class="fa-solid fa-clipboard-list"></i> Tareas Pendientes</h3>
+                <div id="lista-tareas-pendientes">
+                    <p style="color: var(--text-sec);">Cargando tareas...</p>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <h3 style="font-size: 18px;">Historial de Actividad</h3>
+                <div class="tabla-responsive">
+                    <table id="tabla-operador">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Máquina</th>
+                                <th>Tipo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla-operador"></tbody>
+                    </table>
+                </div>
+                <p id="mensaje-vacio-operador" style="color: var(--text-sec); display: none; text-align: center; margin-top: 20px;">No hay registros recientes.</p>
+            </div>
+        </section>
+
+        <section id="vista-registro" class="pantalla">
+            <div class="tarjeta">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3>📝 Nuevo Reporte</h3>
+                    <button onclick="cambiarPantalla('vista-operador')" class="boton btn-gris">Cancelar</button>
+                </div>
+                
+                <form onsubmit="guardarRegistro(event)">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="grupo-formulario">
+                            <label>Fecha:</label> 
+                            <input type="date" id="campo-fecha" required>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label>Máquina:</label>
+                            <select id="campo-maquina" required>
+                                <option value="">-- Seleccionar --</option>
+                                <option value="Torno CNC">Torno CNC</option>
+                                <option value="Fresadora">Fresadora</option>
+                                <option value="Prensa Hidráulica">Prensa Hidráulica</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="grupo-formulario">
+                            <label>Tipo de Mantenimiento:</label>
+                            <select id="campo-tipo" required>
+                                <option value="" disabled selected>-- Categoría --</option>
+                                <option value="Correctivo">Mantenimiento Correctivo</option>
+                                <option value="Preventivo">Mantenimiento Preventivo</option>
+                                <option value="Predictivo">Mantenimiento Predictivo</option>
+                                <option value="Proactivo">Mantenimiento Proactivo</option>
+                                <option value="Autónomo">Mantenimiento Autónomo</option>
+                                <option value="CBM">Mantenimiento Basado en Condición (CBM)</option>
+                                <option value="TPM">Mantenimiento Total Productivo (TPM)</option>
+                                <option value="Overhaul">Mantenimiento Overhaul (Reconstrucción)</option>
+                                <option value="Componentes">Mantenimiento de Componentes</option>
+                                <option value="Lubricación">Mantenimiento por Lubricación</option> 
+                            </select>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label>Próximo Mantenimiento (Opcional):</label>
+                            <input type="date" id="campo-proximo" style="border-color: var(--color-info);">
+                        </div>
+                    </div>
+                    
+                    <div class="grupo-formulario">
+                        <label>Descripción detallada:</label>
+                        <textarea id="campo-detalles" rows="4" required></textarea>
+                    </div>
+                    
+                    <div class="grupo-formulario">
+                        <label>Evidencia Fotográfica:</label>
+                        <input type="file" id="campo-foto" accept="image/*" onchange="mostrarPreview(event)">
+                        <img id="img-preview-operador" class="img-preview" style="display: none;">
+                    </div>
+                    
+                    <button type="submit" class="boton btn-azul" style="width: 100%; margin-top: 10px;">Guardar Reporte</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="vista-admin" class="pantalla">
+            <div id="contenedor-alertas"></div>
+
+            <div class="tarjeta">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3>📊 Dashboard General</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <button onclick="descargarExcel()" class="boton" style="background-color: #107c41; padding: 10px;">
+                            <i class="fa-solid fa-file-excel"></i>
+                        </button>
+                        <button onclick="cambiarPantalla('vista-usuarios'); cargarUsuarios()" class="boton" style="background-color: var(--color-info); padding: 10px;">
+                            <i class="fa-solid fa-users"></i>
+                        </button>
+                        <button onclick="cambiarPantalla('vista-asignar')" class="boton" style="background-color: #ffc107; color: #333; padding: 10px;">
+                            <i class="fa-solid fa-plus"></i> Tarea
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="contenedor-metricas">
+                    <div class="tarjeta-metrica metrica-total">
+                        <div class="info-metrica"><h4>Total</h4><p id="dash-total">0</p></div>
+                        <i class="fa-solid fa-clipboard-list icono-metrica"></i>
+                    </div>
+                    <div class="tarjeta-metrica metrica-urgente">
+                        <div class="info-metrica"><h4>Críticos</h4><p id="dash-correctivos">0</p></div>
+                        <i class="fa-solid fa-triangle-exclamation icono-metrica"></i>
+                    </div>
+                    <div class="tarjeta-metrica metrica-ok">
+                        <div class="info-metrica"><h4>Preventivos</h4><p id="dash-otros">0</p></div>
+                        <i class="fa-solid fa-check-circle icono-metrica"></i>
+                    </div>
+                    <div class="tarjeta-metrica metrica-proximo">
+                        <div class="info-metrica"><h4>Agenda</h4><p id="dash-proximos">0</p></div>
+                        <i class="fa-solid fa-calendar-days icono-metrica"></i>
+                    </div>
+                </div>
+
+                <div class="tarjeta" style="text-align: center; border: 1px dashed #e0e5f2; box-shadow: none;">
+                    <h4 style="color: var(--text-sec); margin-bottom: 15px;">Distribución de Trabajos</h4>
+                    <div style="max-width: 300px; margin: 0 auto;">
+                        <canvas id="miGrafica"></canvas>
+                    </div>
+                </div>
+
+                <div class="grupo-formulario input-con-icono" style="margin-top: 30px;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="buscador-admin" onkeyup="filtrarTablaAdmin()" placeholder="Buscar por máquina, operador o tipo...">
+                </div>
+
+                <div class="tabla-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Máquina / Estado</th>
+                                <th>Operador</th>
+                                <th style="text-align: right;">Acciones</th> 
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla-admin"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="vista-preview" class="pantalla">
+            <div class="tarjeta">
+                <button onclick="cambiarPantalla('vista-admin')" class="boton btn-gris no-imprimir" style="margin-bottom: 20px;">⬅ Volver</button>
+                
+                <div style="text-align: center;">
+                    <h2 style="color: var(--color-primary);">Detalles del Registro</h2>
+                    <p style="color: var(--text-sec);">Resumen rápido de la actividad</p>
+                </div>
+                
+                <div style="background: var(--bg-body); padding: 20px; border-radius: 15px; margin: 20px 0;">
+                    <p><strong>Máquina:</strong> <span id="prev-maquina" style="font-size: 18px;"></span></p>
+                    <p><strong>Operador:</strong> <span id="prev-operador"></span></p>
+                </div>
+                
+                <div id="prev-contenedor-img" style="margin: 20px 0; text-align: center;"></div>
+                
+                <button id="btn-ver-detalles" class="boton btn-azul no-imprimir" style="width: 100%;">📄 Ver Documento Completo</button>
+            </div>
+        </section>
+
+        <section id="vista-detalle" class="pantalla">
+            <div class="tarjeta">
+                <div style="margin-bottom: 20px; display: flex; justify-content: space-between;">
+                    <button onclick="volverAPreview()" class="boton btn-gris no-imprimir">⬅ Volver</button>
+                    <button onclick="window.print()" class="boton btn-azul no-imprimir"><i class="fa-solid fa-print"></i> Imprimir</button>
+                </div>
+                
+                <div style="border-bottom: 2px solid var(--color-primary); margin-bottom: 20px; padding-bottom: 10px;">
+                    <h2 style="margin: 0;">Reporte Técnico</h2>
+                    <small>Sistema de Gestión de Mantenimiento</small>
+                </div>
+
+                <div style="background: #fcfdfe; padding: 30px; border-radius: 15px; border: 1px solid #e0e5f2;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                        <div>
+                            <p style="color: var(--text-sec); font-size: 12px; margin-bottom: 5px;">RESPONSABLE</p>
+                            <p style="font-size: 16px; font-weight: 600;"><i class="fa-solid fa-user"></i> <span id="det-operador"></span></p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-sec); font-size: 12px; margin-bottom: 5px;">FECHA EJECUCIÓN</p>
+                            <p style="font-size: 16px; font-weight: 600;"><i class="fa-solid fa-calendar"></i> <span id="det-fecha"></span></p>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                        <div>
+                            <p style="color: var(--text-sec); font-size: 12px; margin-bottom: 5px;">EQUIPO INTERVENIDO</p>
+                            <p style="font-size: 18px; font-weight: bold; color: var(--color-primary);"><span id="det-maquina"></span></p>
+                        </div>
+                        <div>
+                            <p style="color: var(--text-sec); font-size: 12px; margin-bottom: 5px;">TIPO DE SERVICIO</p>
+                            <p style="font-size: 16px;"><span id="det-tipo"></span></p>
+                        </div>
+                    </div>
+
+                    <div id="bloque-proximo" style="display:none; background: #eef2ff; padding: 15px; border-radius: 10px; border-left: 4px solid var(--color-info); margin-bottom: 20px;">
+                        <p style="margin: 0; color: var(--color-primary); font-weight: 600;">
+                            <i class="fa-solid fa-clock"></i> Próximo Mantenimiento Sugerido: <span id="det-proximo"></span>
+                        </p>
+                    </div>
+
+                    <p style="color: var(--text-sec); font-size: 12px; margin-bottom: 5px;">DESCRIPCIÓN DE ACTIVIDADES</p>
+                    <div style="background: white; padding: 15px; border: 1px solid #eee; border-radius: 10px; min-height: 80px;">
+                        <p id="det-desc" style="white-space: pre-wrap; margin: 0;"></p>
+                    </div>
+
+                    <div id="det-contenedor-img" style="margin-top: 30px; text-align: center;"></div>
+                </div>
+
+                <div class="seccion-firmas" style="margin-top: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; text-align: center;">
+                    <div>
+                        <div style="border-top: 1px solid #333; width: 80%; margin: 0 auto 10px auto;"></div>
+                        <p style="font-weight: 600; font-size: 14px;">Firma del Técnico</p>
+                        <small id="firma-nombre-operador" style="color: var(--text-sec);"></small>
+                    </div>
+                    <div>
+                        <div style="border-top: 1px solid #333; width: 80%; margin: 0 auto 10px auto;"></div>
+                        <p style="font-weight: 600; font-size: 14px;">Vo.Bo. Supervisor</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vista-usuarios" class="pantalla">
+            <div class="tarjeta">
+                <button onclick="cambiarPantalla('vista-admin')" class="boton btn-gris" style="margin-bottom: 20px;">⬅ Volver</button>
+                
+                <h3>👥 Gestión de Personal</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <div style="background: #f8f9fa; padding: 25px; border-radius: 20px;">
+                        <h4 style="margin-bottom: 20px;">Registrar Nuevo Usuario</h4>
+                        <form onsubmit="registrarUsuario(event)">
+                            <div class="grupo-formulario"><input type="text" id="reg-nombre" placeholder="Nombre Completo" required></div>
+                            <div class="grupo-formulario"><input type="email" id="reg-correo" placeholder="Correo Electrónico" required></div>
+                            <div class="grupo-formulario"><input type="password" id="reg-pass" placeholder="Contraseña" required></div>
+                            <div class="grupo-formulario">
+                                <select id="reg-rol">
+                                    <option value="operador">Operador</option>
+                                    <option value="admin">Administrador</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="boton btn-azul" style="width: 100%;">Crear Acceso</button>
+                        </form>
+                    </div>
+
+                    <div>
+                        <h4 style="margin-bottom: 20px;">Personal Activo</h4>
+                        <div class="tabla-responsive">
+                            <table>
+                                <thead><tr><th>Nombre</th><th>Rol</th><th>Acción</th></tr></thead>
+                                <tbody id="cuerpo-tabla-usuarios"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vista-asignar" class="pantalla">
+            <div class="tarjeta">
+                <button onclick="cambiarPantalla('vista-admin')" class="boton btn-gris" style="margin-bottom: 20px;">⬅ Volver</button>
+                <h3>📋 Crear Orden de Trabajo</h3>
+                
+                <form onsubmit="crearTarea(event)" style="max-width: 600px; margin: 0 auto;">
+                    <div class="grupo-formulario">
+                        <label>Tarea:</label>
+                        <input type="text" id="task-titulo" placeholder="Ej: Revisión de niveles" required>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="grupo-formulario">
+                            <label>Asignar a:</label>
+                            <select id="task-operador" required>
+                                <option value="">-- Seleccionar --</option>
+                                <option value="juan@empresa.com">Juan Operador</option>
+                                <option value="pedro@empresa.com">Pedro Técnico</option>
+                            </select>
+                        </div>
+                        <div class="grupo-formulario">
+                            <label>Prioridad:</label>
+                            <select id="task-prioridad">
+                                <option value="normal">Normal</option>
+                                <option value="alta">Alta (Urgente)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grupo-formulario">
+                        <label>Fecha Límite:</label>
+                        <input type="date" id="task-fecha" required>
+                    </div>
+
+                    <div class="grupo-formulario">
+                        <label>Instrucciones:</label>
+                        <textarea id="task-desc" rows="3" required></textarea>
+                    </div>
+
+                    <button type="submit" class="boton btn-azul" style="width: 100%;">Enviar Orden</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+</body>
+</html>

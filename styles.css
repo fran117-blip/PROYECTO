@@ -1,0 +1,346 @@
+/* =========================================
+   1. VARIABLES Y COLORES GLOBALES
+   ========================================= */
+:root {
+    --color-fondo: #f0f2f5;
+    --color-blanco: #ffffff;
+    --color-primario: #007bff;     /* Azul */
+    --color-secundario: #6c757d;   /* Gris */
+    --color-peligro: #dc3545;      /* Rojo */
+    --color-exito: #198754;        /* Verde */
+    --color-info: #6f42c1;         /* Violeta (Nuevo) */
+    --color-borde: #dee2e6;
+    --sombra-suave: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* =========================================
+   2. ESTILOS GENERALES Y LOGIN
+   ========================================= */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+
+    /* Fondo Industrial para el Login */
+    background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Centrado para la pantalla de login */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Capa oscura sobre la foto del login */
+body::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+    backdrop-filter: blur(4px);
+}
+
+/* Contenedor principal */
+.contenedor-principal {
+    max-width: 950px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* =========================================
+   3. TARJETAS Y CONTENEDORES
+   ========================================= */
+.tarjeta {
+    background: var(--color-blanco);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--sombra-suave);
+    margin-bottom: 25px;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.login-card {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.login-logo {
+    max-width: 150px;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Header de Navegación */
+header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    background: white; 
+    padding: 15px 25px; 
+    border-radius: 12px; 
+    margin-bottom: 25px; 
+    box-shadow: var(--sombra-suave); 
+}
+
+/* =========================================
+   4. FORMULARIOS, INPUTS Y BOTONES
+   ========================================= */
+.grupo-formulario { margin-bottom: 20px; }
+label { display: block; font-weight: 600; margin-bottom: 8px; color: #495057; }
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+/* Inputs con íconos */
+.input-con-icono { position: relative; }
+.input-con-icono i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #adb5bd;
+}
+.input-con-icono input { padding-left: 42px; }
+
+/* Ícono del ojo (Password) */
+#toggle-password {
+    left: auto;
+    right: 15px;
+    cursor: pointer;
+    z-index: 10;
+}
+#input-password { padding-right: 40px; }
+
+/* Botones */
+.boton {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    transition: transform 0.1s;
+    text-align: center;
+    display: inline-block;
+}
+.boton:active { transform: scale(0.98); }
+
+.btn-azul { background-color: var(--color-primario); }
+.btn-azul:hover { background-color: #0056b3; }
+
+.btn-rojo { background-color: var(--color-peligro); }
+.btn-rojo:hover { background-color: #bd2130; }
+
+.btn-gris { background-color: var(--color-secundario); }
+.btn-gris:hover { background-color: #545b62; }
+
+.opciones-login {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 25px;
+    color: #666;
+}
+.link-olvide { color: var(--color-primario); text-decoration: none; }
+
+/* =========================================
+   5. DASHBOARD DE MÉTRICAS (ESTILO SÓLIDO)
+   ========================================= */
+.contenedor-metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.tarjeta-metrica {
+    /* Quitamos el borde y ponemos color de fondo */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Sombra un poco más fuerte */
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white; /* Texto blanco para que resalte */
+    transition: transform 0.2s; /* Pequeña animación al pasar el mouse */
+}
+
+/* Efecto de elevación al pasar el mouse */
+.tarjeta-metrica:hover {
+    transform: translateY(-5px);
+}
+
+/* Colores de fondo sólidos */
+.metrica-total { 
+    background: linear-gradient(135deg, #007bff, #0056b3); /* Azul degradado */
+}
+.metrica-urgente { 
+    background: linear-gradient(135deg, #dc3545, #a71d2a); /* Rojo degradado */
+}
+.metrica-ok { 
+    background: linear-gradient(135deg, #198754, #146c43); /* Verde degradado */
+}
+.metrica-proximo { 
+    background: linear-gradient(135deg, #6f42c1, #59359a); /* Violeta degradado */
+}
+
+/* Textos dentro de las tarjetas */
+.info-metrica h4 { 
+    margin: 0; 
+    color: rgba(255, 255, 255, 0.8); /* Blanco semi-transparente */
+    font-size: 12px; 
+    text-transform: uppercase; 
+    letter-spacing: 1px;
+}
+
+.info-metrica p { 
+    margin: 5px 0 0 0; 
+    font-size: 32px; /* Número más grande */
+    font-weight: bold; 
+    color: white; 
+}
+
+/* Íconos */
+.icono-metrica { 
+    font-size: 40px; 
+    opacity: 0.3; /* Transparencia para que se vea elegante */
+    color: white;
+}
+
+/* =========================================
+   6. TABLAS Y RESPONSIVE
+   ========================================= */
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #eee;
+    border-radius: 8px;
+}
+
+table { 
+    width: 100%; 
+    border-collapse: separate; 
+    border-spacing: 0; 
+    min-width: 600px;
+}
+
+th { 
+    background-color: #f8f9fa;
+    color: #495057;
+    text-transform: uppercase;
+    font-size: 12px;
+    padding: 15px;
+    text-align: left;
+    border-bottom: 2px solid #e9ecef;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: middle;
+}
+
+.fila-clicable:hover { background-color: #f8f9fa; cursor: pointer; }
+.img-preview { max-width: 100%; max-height: 300px; border-radius: 8px; margin-top: 10px; }
+
+/* Utilidades */
+.pantalla { display: none; }
+.pantalla-activa { display: block; animation: aparecer 0.4s ease-out; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.error-msg { color: var(--color-peligro); font-size: 14px; margin-top: 15px; display: none; }
+
+/* =========================================
+   7. MODO OSCURO (DARK MODE)
+   ========================================= */
+body.modo-oscuro {
+    background-color: #18191a !important;
+    color: #e4e6eb;
+}
+
+/* Elementos oscuros */
+body.modo-oscuro .tarjeta, 
+body.modo-oscuro .tarjeta-metrica,
+body.modo-oscuro header {
+    background-color: #242526;
+    border-color: #3e4042;
+    color: #e4e6eb;
+}
+
+/* Inputs oscuros */
+body.modo-oscuro input, 
+body.modo-oscuro select, 
+body.modo-oscuro textarea {
+    background-color: #3a3b3c;
+    border-color: #3e4042;
+    color: white;
+}
+
+/* Tablas oscuras */
+body.modo-oscuro th {
+    background-color: #3a3b3c;
+    color: #e4e6eb;
+    border-bottom-color: #3e4042;
+}
+body.modo-oscuro td {
+    border-bottom-color: #3e4042;
+    color: #b0b3b8;
+}
+body.modo-oscuro .fila-clicable:hover {
+    background-color: #303031;
+}
+
+/* Textos oscuros */
+body.modo-oscuro h2, body.modo-oscuro h3, body.modo-oscuro h4, body.modo-oscuro label {
+    color: #e4e6eb;
+}
+
+/* =========================================
+   8. AJUSTES MÓVILES Y DE IMPRESIÓN
+   ========================================= */
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .tarjeta { padding: 15px; }
+    .boton { width: 100%; margin-bottom: 10px; }
+    h2 { font-size: 20px; }
+}
+
+@media print {
+    .no-imprimir, header, .swal2-container {
+        display: none !important;
+    }
+    body, .tarjeta {
+        background: white !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: black !important;
+    }
+    .contenedor-principal {
+        max-width: 100%;
+        width: 100%;
+    }
+}
